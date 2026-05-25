@@ -1,59 +1,52 @@
 {% extends 'base.html.twig' %}
-{% block title %}Inscription — ShopSymfony{% endblock %}
+{% block title %}Register - Our Store{% endblock %}
 {% block body %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body p-5">
+                    <h2 class="mb-4 text-center">Create an Account</h2>
 
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow-sm border-0">
-            <div class="card-header bg-dark text-white text-center py-4">
-                <h2 class="mb-0"><i class="bi bi-person-plus"></i> Créer un compte</h2>
-            </div>
-            <div class="card-body p-4">
-                {{ form_start(registrationForm, {attr: {novalidate: 'novalidate'}}) }}
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
 
-                <div class="row">
-                    <div class="col-6 mb-3">
-                        {{ form_label(registrationForm.firstName) }}
-                        {{ form_widget(registrationForm.firstName, {attr: {class: 'form-control'}}) }}
-                        {{ form_errors(registrationForm.firstName) }}
+                    <div class="mb-3">
+                        {{ form_label(form.fullName, 'Full Name', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.fullName) }}
+                        {{ form_errors(form.fullName) }}
                     </div>
-                    <div class="col-6 mb-3">
-                        {{ form_label(registrationForm.lastName) }}
-                        {{ form_widget(registrationForm.lastName, {attr: {class: 'form-control'}}) }}
-                        {{ form_errors(registrationForm.lastName) }}
+
+                    <div class="mb-3">
+                        {{ form_label(form.email, 'Email Address', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.email) }}
+                        {{ form_errors(form.email) }}
                     </div>
-                </div>
 
-                <div class="mb-3">
-                    {{ form_label(registrationForm.email) }}
-                    {{ form_widget(registrationForm.email, {attr: {class: 'form-control'}}) }}
-                    {{ form_errors(registrationForm.email) }}
-                </div>
+                    <div class="mb-3">
+                        {{ form_label(form.plainPassword.first, 'Password', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.plainPassword.first) }}
+                        {{ form_errors(form.plainPassword.first) }}
+                    </div>
 
-                <div class="mb-3">
-                    {{ form_label(registrationForm.plainPassword.first) }}
-                    {{ form_widget(registrationForm.plainPassword.first, {attr: {class: 'form-control'}}) }}
-                </div>
+                    <div class="mb-3">
+                        {{ form_label(form.plainPassword.second, 'Confirm Password', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.plainPassword.second) }}
+                        {{ form_errors(form.plainPassword.second) }}
+                    </div>
 
-                <div class="mb-3">
-                    {{ form_label(registrationForm.plainPassword.second) }}
-                    {{ form_widget(registrationForm.plainPassword.second, {attr: {class: 'form-control'}}) }}
-                    {{ form_errors(registrationForm.plainPassword) }}
-                </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-success btn-lg">Create Account</button>
+                    </div>
 
-                <div class="d-grid mt-4">
-                    <button type="submit" class="btn btn-primary btn-lg">
-                        <i class="bi bi-person-check"></i> Créer mon compte
-                    </button>
-                </div>
+                    {{ form_end(form) }}
 
-                {{ form_end(registrationForm) }}
-            </div>
-            <div class="card-footer text-center text-muted py-3">
-                Déjà inscrit ? <a href="{{ path('app_login') }}" class="fw-bold">Se connecter</a>
+                    <hr class="my-4">
+                    <p class="text-center mb-0">
+                        Already have an account? <a href="{{ path('app_login') }}">Login here</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
 </div>
-
 {% endblock %}

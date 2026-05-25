@@ -18,13 +18,13 @@ class SecurityController extends AbstractController
 
         return $this->render('security/login.html.twig', [
             'last_username' => $authenticationUtils->getLastUsername(),
-            'error'         => $authenticationUtils->getLastAuthenticationError(),
+            'error' => $authenticationUtils->getLastAuthenticationError(),
         ]);
     }
 
     #[Route('/logout', name: 'app_logout')]
-    public function logout(): never
+    public function logout(): void
     {
-        throw new \LogicException('Le firewall Symfony intercepte cette route automatiquement.');
+        throw new \LogicException('This method should never be reached.');
     }
 }

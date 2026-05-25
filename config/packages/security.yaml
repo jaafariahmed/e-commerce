@@ -20,21 +20,11 @@ security:
                 login_path: app_login
                 check_path: app_login
                 default_target_path: app_home
-                username_parameter: _username
-                password_parameter: _password
-                enable_csrf: true
+                username_parameter: email
+                password_parameter: password
             logout:
                 path: app_logout
                 target: app_home
 
     access_control:
         - { path: ^/profile, roles: ROLE_USER }
-
-when@test:
-    security:
-        password_hashers:
-            App\Entity\User:
-                algorithm: auto
-                cost: 4
-                time_cost: 3
-                memory_cost: 10

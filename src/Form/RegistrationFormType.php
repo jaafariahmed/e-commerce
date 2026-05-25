@@ -18,40 +18,51 @@ class RegistrationFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('firstName', TextType::class, [
-                'label'    => 'Prénom',
-                'required' => false,
-                'attr'     => ['placeholder' => 'Votre prénom'],
-            ])
-            ->add('lastName', TextType::class, [
-                'label'    => 'Nom',
-                'required' => false,
-                'attr'     => ['placeholder' => 'Votre nom'],
+            ->add('fullName', TextType::class, [
+                'label' => 'Full Name',
+                'constraints' => [
+                    new NotBlank(message: 'Please enter your name.'),
+                ],
+                'attr' => [
+                    'class' => 'form-control',
+                    'placeholder' => 'Enter your full name',
+                ],
             ])
             ->add('email', EmailType::class, [
-                'label' => 'Adresse email',
-                'attr'  => ['placeholder' => 'exemple@email.com'],
+                'label' => 'Email address',
+                'constraints' => [
+                    new NotBlank(message: 'Please enter your email.'),
+                ],
+                'attr' => [
+                    'class' => 'form-control',
+                    'placeholder' => 'Enter your email',
+                ],
             ])
             ->add('plainPassword', RepeatedType::class, [
-                'type'           => PasswordType::class,
-                'mapped'         => false,
-                'first_options'  => [
-                    'label' => 'Mot de passe',
-                    'attr'  => ['placeholder' => 'Choisissez un mot de passe'],
+                'type' => PasswordType::class,
+                'mapped' => false,
+                'first_options' => [
+                    'label' => 'Password',
+                    'constraints' => [
+                        new NotBlank(message: 'Please enter a password.'),
+                        new Length(
+                            min: 6,
+                            minMessage: 'Password must be at least 6 characters.'
+                        ),
+                    ],
+                    'attr' => [
+                        'class' => 'form-control',
+                        'placeholder' => 'Create a password',
+                    ],
                 ],
                 'second_options' => [
-                    'label' => 'Confirmer le mot de passe',
-                    'attr'  => ['placeholder' => 'Répétez le mot de passe'],
+                    'label' => 'Confirm Password',
+                    'attr' => [
+                        'class' => 'form-control',
+                        'placeholder' => 'Confirm your password',
+                    ],
                 ],
-                'invalid_message' => 'Les mots de passe ne correspondent pas.',
-                'constraints'     => [
-                    new NotBlank(['message' => 'Le mot de passe est obligatoire.']),
-                    new Length([
-                        'min'        => 6,
-                        'minMessage' => 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
-                        'max'        => 4096,
-                    ]),
-                ],
+                'invalid_message' => 'The password fields must match.',
             ]);
     }
 
