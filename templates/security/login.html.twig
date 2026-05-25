@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+{% block title %}Connexion — ShopSymfony{% endblock %}
+{% block body %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white text-center py-4">
+                <h2 class="mb-0"><i class="bi bi-box-arrow-in-right"></i> Connexion</h2>
+            </div>
+            <div class="card-body p-4">
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{{ path('app_login') }}">
+                    <div class="mb-3">
+                        <label for="_username" class="form-label">Adresse email</label>
+                        <input type="email" id="_username" name="_username"
+                               value="{{ last_username }}" class="form-control"
+                               placeholder="exemple@email.com" required autofocus>
+                    </div>
+                    <div class="mb-3">
+                        <label for="_password" class="form-label">Mot de passe</label>
+                        <input type="password" id="_password" name="_password"
+                               class="form-control" placeholder="Votre mot de passe" required>
+                    </div>
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-unlock"></i> Se connecter
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted py-3">
+                Pas encore de compte ?
+                <a href="{{ path('app_register') }}" class="fw-bold">S'inscrire</a>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3 small">
+            <strong>Comptes de test :</strong><br>
+            <code>admin@ecommerce.com</code> / <code>admin1234</code><br>
+            <code>user@ecommerce.com</code> / <code>user1234</code>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ category.name }} — ShopSymfony{% endblock %}
+{% block body %}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Accueil</a></li>
+        <li class="breadcrumb-item"><a href="{{ path('category_index') }}">Catégories</a></li>
+        <li class="breadcrumb-item active">{{ category.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="bi bi-tag"></i> {{ category.name }}</h1>
+    <span class="badge bg-secondary fs-6">{{ products|length }} produit(s)</span>
+</div>
+
+{% if products is not empty %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="card h-100 product-card shadow-sm border-0">
+                    {% if product.imageUrl %}
+                        <img src="{{ product.imageUrl }}" class="card-img-top"
+                             alt="{{ product.name }}" style="height:200px;object-fit:cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted small">{{ product.description }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold text-primary fs-5">{{ product.price }} €</span>
+                            {% if product.inStock %}
+                                <span class="badge bg-success">En stock</span>
+                            {% else %}
+                                <span class="badge bg-danger">Rupture</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent border-0">
+                        <a href="{{ path('product_show', {id: product.id}) }}"
+                           class="btn btn-primary w-100">
+                            <i class="bi bi-eye"></i> Voir le produit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">Aucun produit dans cette catégorie.</div>
+{% endif %}
+
+{% endblock %}
